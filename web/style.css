@@ -1023,3 +1023,143 @@ blockquote {
 .bankCoverage {
   margin-top: 16px;
 }
+.tools,
+.repo,
+.support {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tools {
+  margin-left: auto;
+}
+.tools button,
+.tools .repo,
+.repo {
+  padding: 8px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.repo {
+  display: inline-flex;
+  color: #2641af;
+  border: 1px solid #cdd7ff;
+  background: #f4f6ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.repo:hover {
+  background: #e1e8ff;
+}
+.repo svg {
+  color: #bc7800;
+  fill: #ffd476;
+}
+.support {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 12px 0;
+}
+#version.available:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #da5632;
+  border-radius: 50%;
+}
+#sharePanel {
+  text-align: center;
+}
+#sharePanel .autoUpdate,
+#sharePanel button {
+  justify-content: center;
+  margin: 13px auto;
+}
+#posterCanvas {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 465px;
+  margin: 15px auto;
+  border-radius: 12px;
+}
+#compare {
+  margin: 18px auto 0;
+}
+.bar {
+  gap: 14px;
+}
+.bar strong {
+  margin-right: 0;
+}
+nav {
+  gap: 12px;
+}
+@media (max-width: 1070px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 9px;
+    gap: 4px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  nav button {
+    padding: 8px 3px;
+  }
+}
+@media (max-width: 650px) {
+  .tools {
+    gap: 4px;
+  }
+  .tools button,
+  .tools .repo,
+  #setup {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  #version span,
+  .bar strong small {
+    display: none;
+  }
+  .tools svg {
+    width: 15px;
+  }
+  .bar strong {
+    font-size: 17px;
+    gap: 4px;
+  }
+  strong svg {
+    width: 29px;
+    height: 29px;
+  }
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .bar {
+    justify-content: center;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 390px) {
+  .tools button,
+  .tools .repo,
+  #setup {
+    padding: 6px;
+  }
+  .tools .repo svg,
+  #setup svg {
+    display: none;
+  }
+}

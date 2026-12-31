@@ -1,8 +1,17 @@
 # 辨智 · AI Test
 
-用同一组题比较 AI 模型在不同渠道、不同时间的表现。遇到回答质量下降时，可以先查数字指纹，再复测推理、指令遵循和长文检索，逐题查看差异。
+**简体中文** · [English](README_EN.md)
+
+[![GitHub stars](https://img.shields.io/github/stars/aumbachandersjesus-prog/BianZhi-AI-Test?style=flat&label=Stars)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/stargazers)
+[![Windows EXE downloads](https://img.shields.io/github/downloads/aumbachandersjesus-prog/BianZhi-AI-Test/Bianzhi.exe?label=EXE%20downloads)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases)
+[![GitHub release](https://img.shields.io/github/v/release/aumbachandersjesus-prog/BianZhi-AI-Test)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest)
+[![Tests](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/actions/workflows/test.yml/badge.svg)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/actions/workflows/test.yml)
+
+怀疑 AI 降智，或同一个模型在两个渠道表现不同？用同一组题复测，对比每次回答。遇到回答质量下降时，可以先查数字指纹，再复测推理、指令遵循和长文检索，逐题查看差异。
 
 **[下载 Windows x64 绿色版 · Bianzhi.exe](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest/download/Bianzhi.exe)**　·　[版本记录与校验文件](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest)　·　[使用指南](docs/guide.md)
+
+[观看 24 秒操作演示](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/download/v1.5.0/BianZhi-demo.mp4)　·　[反馈问题](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/issues/new)
 
 ![辨智检测台，支持手动测试和 API 自动测试](docs/screenshots/dashboard.png)
 
@@ -13,6 +22,8 @@
 3. 保存第一个模型的报告，点 **同题复测**，改用另一个模型或渠道回答。进入 **历史对比**，按题组查看结果。
 
 桌面版依赖 Microsoft Edge WebView2 Runtime 和 .NET Framework 4.7.2 或更高版本。EXE 未签名，可用 PowerShell 的 `Get-FileHash .\Bianzhi.exe -Algorithm SHA256` 核对 Release 附件中的校验值。
+
+点击顶部 **EN** 切换英文界面。界面语言不改变测试题原文。点击 **检查更新** 查看软件版本，可开启启动时检查。新版由你手动下载替换，保留原有数据目录。
 
 ## 能测什么
 
@@ -39,6 +50,12 @@
 <img src="docs/screenshots/report.png" width="530" alt="逻辑与代码报告，答对四题，展开显示代码追踪题的回答和参考值">
 
 </details>
+
+### 保存与分享
+
+单份报告点 **分享海报**，同题成绩有两次以上记录时可点 **导出同题对比图**。PNG 默认隐藏模型和渠道名，不包含原始答卷。导出 JSON 会保留答卷，请先检查再分享。
+
+<p><img width="46%" src="docs/screenshots/share.png" alt="单次报告分享图"> <img width="48%" src="docs/screenshots/comparison.png" alt="同题对比分享图"></p>
 
 ## 模型覆盖与更新
 
@@ -70,3 +87,5 @@ npm run open
 在 Windows x64 上使用 PowerShell 7 执行 `./desktop/build.ps1` 构建独立窗口版，产物位于 `dist/Windows/Bianzhi.exe`。构建需要网络连接、.NET Framework 编译器和 WebView2 SDK。可在空目录运行 `Bianzhi.exe --self-test` 自检。
 
 [第三方组件与许可](docs/credits.md)
+
+如果辨智帮你定位了问题，欢迎给项目点一个 **[Star](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test)**。反馈问题时请附版本、测试项和复现步骤，记得隐去密钥与个人信息。

@@ -8,7 +8,7 @@ let info,
   size = 600,
   label = '',
   ctrl
-const title = (k) => info.names[k] || '全套检测'
+const title = (k) => translated(info.names[k] || '全套检测')
 const bar = (n) =>
   '<div class="barline"><div style="width:' + Number(n) + '%"></div></div>'
 async function post(path, data = {}, signal) {
@@ -210,6 +210,7 @@ async function begin(id, seed, length = size) {
     signal,
   )
   info.reports.unshift(r)
+  info.reports.length = Math.min(60, info.reports.length)
   render()
   report(r)
 }
@@ -298,7 +299,7 @@ function report(r) {
       (mode === 'API'
         ? 'API ' + (r.id === 'all' ? 8 : r.id === 'finger' ? 3 : 1) + ' 次'
         : '手动') +
-      '</button><button id="export">导出 JSON</button></div>' +
+      '</button><button id="export">导出 JSON</button><button class="primary" id="poster">分享海报</button></div><div id="sharePanel" hidden></div>' +
       r.results
         .map(
           (t) =>
@@ -315,6 +316,11 @@ function report(r) {
         )
         .join(''),
   )
+  $('body').insertAdjacentHTML(
+    'beforeend',
+    '<div class="support"><span>辨智对你有帮助吗？欢迎在 GitHub 点亮 Star。</span><a target="_blank" rel="noopener noreferrer" class="repo" href="https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test">☆ GitHub</a></div>',
+  )
+  $('poster').onclick = () => openPoster(r)
   if ($('bird'))
     $('bird').src =
       'data:image/svg+xml;charset=utf-8,' +
@@ -378,7 +384,7 @@ function render() {
       if (Number.isFinite(t.score)) {
         const key = title(t.key) + ' · #' + r.seed + ' · ' + r.size + ' 条记录'
         if (!groups.has(key)) groups.set(key, [])
-        groups.get(key).push([r.label, t.score, r.time])
+        groups.get(key).push([r.label, t.score, r.time, r, t])
       }
   draw()
   $('graph').innerHTML =
@@ -386,13 +392,16 @@ function render() {
     (groups.size
       ? '<select id="groups">' +
         [...groups.keys()]
-          .map((k) => '<option>' + esc(k) + '</option>')
+          .map((k) => '<option value="' + esc(k) + '">' + esc(k) + '</option>')
           .join('') +
-        '</select><div id="bars"></div>'
+        '</select><div id="bars"></div><button id="compare" hidden>导出同题对比图</button>'
       : '<p>完成客观题后，在报告中点击同题复测以比较表现。</p>') +
     '</div>'
   if (groups.size) {
     $('groups').onchange = () => {
+      const comparison = groups.get($('groups').value)
+      $('compare').hidden = comparison.length < 2
+      $('compare').onclick = () => comparisonPoster(comparison)
       $('bars').innerHTML = groups
         .get($('groups').value)
         .map(
@@ -435,6 +444,7 @@ document.querySelectorAll('[data-nav]').forEach(
 $('go').onclick = () => begin('all')
 async function init() {
   await reload()
+  setLanguage(info.prefs.english)
   const cards = [
     [
       'fingerprint',
@@ -494,8 +504,9 @@ async function init() {
   change('手动')
   draw()
   if (info.update.auto) runUpdate('auto')
+  if (info.prefs.notify) checkVersion(false)
 }
-init()
+window.addEventListener('DOMContentLoaded', init)
 function overview(r) {
   const scored = r.results.filter((t) => t.items)
   if (!scored.length) return ''
@@ -612,11 +623,32 @@ const clients = [
 ]
 function initClients() {
   const entry = { command: info.command, args: [info.script] }
-  $('fields').textContent = '命令　' + info.command + '\n参数　' + info.script
+  $('fields').textContent =
+    (english ? 'Command  ' : '命令　') +
+    info.command +
+    (english ? '\nArgument  ' : '\n参数　') +
+    info.script
   const select = (i) => {
     const [name, help, type] = clients[i]
     $('clientTitle').textContent = name
-    $('clientHelp').textContent = help
+    $('clientHelp').textContent = english
+      ? [
+          'Add the TOML below to ~/.codex/config.toml.',
+          'Under Settings → Developer, edit claude_desktop_config.json.',
+          'Merge into .mcp.json at the project root and check /mcp.',
+          'Merge into ~/.gemini/settings.json and check /mcp.',
+          'Open MCP Servers and copy the path to mcp_config.json. Merge the following JSON there.',
+          'Merge into .cursor/mcp.json or add the server in MCP settings.',
+          'Use .vscode/mcp.json for the servers format. For native Copilot configuration select GitHub Copilot.',
+          'Use ~/.copilot/mcp-config.json.',
+          'Add a custom server in MCP Servers or merge into .trae/mcp.json.',
+          'Add a custom server in MCP settings. Expand the fields below if needed.',
+          'Merge into ~/.qwen/settings.json and restart.',
+          'Check /mcp-config and merge into mcp.json.',
+          'Add a stdio server in MCP settings or import the JSON below.',
+          'For clients without JSON import, use the command and argument below.',
+        ][i]
+      : help
     $('configText').textContent =
       type === 'toml'
         ? [

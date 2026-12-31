@@ -4,7 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { prepare, grade, auto, save, history, names, ids } from './engine.js'
 import { start } from './server.js'
-const server = new McpServer({ name: 'ai-test', version: '1.4.0' })
+const server = new McpServer({ name: 'ai-test', version: '1.5.0' })
 const tool = (name, description, inputSchema, fn) =>
   server.registerTool(name, { description, inputSchema }, async (input) => ({
     content: [{ type: 'text', text: JSON.stringify(await fn(input)) }],

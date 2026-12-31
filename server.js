@@ -1,7 +1,7 @@
 import { library, update, preference } from './bank-store.js'
 import { providers } from './catalog.js'
 import http from 'node:http'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   prepare,
@@ -12,7 +12,27 @@ import {
   history,
   names,
 } from './engine.js'
+import pkg from './package.json' with { type: 'json' }
+const prefRoot = new URL(
+  process.env.AI_TEST_TEMP === '1'
+    ? './.test-reports/' + process.pid + '/'
+    : import.meta.url.includes('/Bianzhi.data/app-')
+      ? '../'
+      : './',
+  import.meta.url,
+)
+const prefsFile = new URL('settings.local.json', prefRoot)
+function preferences() {
+  try {
+    const p = JSON.parse(readFileSync(prefsFile, 'utf8'))
+    return { notify: p.notify === true, english: p.english === true }
+  } catch {
+    return { notify: false, english: false }
+  }
+}
 const files = {
+  '/language.js': ['web/language.js', 'text/javascript'],
+  '/share.js': ['web/share.js', 'text/javascript'],
   '/': ['web/index.html', 'text/html'],
   '/app.js': ['web/app.js', 'text/javascript'],
   '/style.css': ['web/style.css', 'text/css'],
@@ -65,8 +85,30 @@ export function start(port = 4386) {
       const b = JSON.parse(raw)
       let data
       switch (req.url) {
+        case '/prefs': {
+          data = preferences()
+          for (const k of ['notify', 'english'])
+            if (typeof b[k] === 'boolean') data[k] = b[k]
+          mkdirSync(prefRoot, { recursive: true })
+          writeFileSync(prefsFile, JSON.stringify(data))
+          break
+        }
+        case '/version': {
+          const r = await fetch(
+            'https://api.github.com/repos/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest',
+            { redirect: 'error', signal: AbortSignal.timeout(12000) },
+          )
+          if (!r.ok) throw Error('GitHub HTTP ' + r.status)
+          const latest = (await r.json()).tag_name
+          if (!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(latest))
+            throw Error('Unexpected release format')
+          data = { latest, current: pkg.version }
+          break
+        }
         case '/info':
           data = {
+            version: pkg.version,
+            prefs: preferences(),
             providers,
             ...library(),
             names,

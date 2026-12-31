@@ -7,7 +7,9 @@
     <title>辨智 · AI 检测台</title>
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/icons.js"></script>
+    <script defer src="/language.js"></script>
     <script defer src="/app.js"></script>
+    <script defer src="/share.js"></script>
   </head>
   <body>
     <header>
@@ -21,10 +23,22 @@
           ><button data-nav="coverage">模型覆盖</button
           ><button data-nav="mcp">MCP 接入</button>
         </nav>
-        <span class="status"><b></b>本地运行</span
-        ><button id="setup">
-          <i data-lucide="sliders-horizontal"></i> API 设置
-        </button>
+        <div class="tools">
+          <button id="language">EN</button>
+          <a
+            class="repo"
+            href="https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="star"></i> GitHub</a
+          >
+          <button id="version">
+            <i data-lucide="refresh-cw"></i><span>检查更新</span>
+          </button>
+          <button id="setup">
+            <i data-lucide="sliders-horizontal"></i> API 设置
+          </button>
+        </div>
       </div>
     </header>
     <main>
@@ -173,7 +187,7 @@
           </p>
         </article>
       </div>
-      <footer>辨智　/　报告保存在本机　 ·　 指纹引擎 Dubias</footer>
+      <footer>辨智 v1.5.0　/　报告保存在本机　 ·　 指纹引擎 Dubias</footer>
     </main>
     <dialog id="modal" aria-labelledby="title">
       <div class="line">

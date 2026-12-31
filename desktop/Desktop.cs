@@ -13,7 +13,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("辨智 AI Test")]
 [assembly: AssemblyProduct("辨智 AI Test")]
-[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 
 class Desktop : Form {
     static readonly string data = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Bianzhi.data");
@@ -112,7 +112,13 @@ class Desktop : Form {
         core.Settings.IsPasswordAutosaveEnabled=false;
         core.Settings.IsGeneralAutofillEnabled=false;
         core.Settings.IsStatusBarEnabled=false;
-        core.NewWindowRequested+=(o,e)=>e.Handled=true;
+        core.NewWindowRequested+=(o,e)=>{
+            e.Handled=true;
+            const string repo="https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test";
+            if(!e.IsUserInitiated || (e.Uri!=repo && e.Uri!=repo+"/releases/latest"))return;
+            try{Process.Start(new ProcessStartInfo(e.Uri){UseShellExecute=true});}
+            catch{MessageBox.Show(this,e.Uri,Caption);}
+        };
         core.NavigationStarting+=(o,e)=>{if(!e.Uri.StartsWith(home,StringComparison.Ordinal))e.Cancel=true;};
         core.NavigationCompleted+=async (o,e)=>{
             try{
