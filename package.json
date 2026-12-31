@@ -12,6 +12,7 @@
     "open": "node launch.js"
   },
   "private": true,
+  "license": "MIT",
   "name": "bianzhi-ai-test",
   "version": "1.5.0",
   "engines": {

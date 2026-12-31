@@ -2,6 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/aumbachandersjesus-prog/BianZhi-AI-Test?style=flat&label=Stars)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/stargazers)
 [![Windows EXE downloads](https://img.shields.io/github/downloads/aumbachandersjesus-prog/BianZhi-AI-Test/Bianzhi.exe?label=EXE%20downloads)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases)
 [![GitHub release](https://img.shields.io/github/v/release/aumbachandersjesus-prog/BianZhi-AI-Test)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest)
@@ -86,6 +87,8 @@ npm run open
 
 在 Windows x64 上使用 PowerShell 7 执行 `./desktop/build.ps1` 构建独立窗口版，产物位于 `dist/Windows/Bianzhi.exe`。构建需要网络连接、.NET Framework 编译器和 WebView2 SDK。可在空目录运行 `Bianzhi.exe --self-test` 自检。
 
-[第三方组件与许可](docs/credits.md)
+## 开源许可
+
+辨智的原创代码采用 [MIT 许可证](LICENSE)，允许自由使用、修改、分发和商用。复制或分发软件或其实质性部分时，请保留版权声明和许可声明。[第三方组件](docs/credits.md)遵循各自的许可证。
 
 如果辨智帮你定位了问题，欢迎给项目点一个 **[Star](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test)**。反馈问题时请附版本、测试项和复现步骤，记得隐去密钥与个人信息。

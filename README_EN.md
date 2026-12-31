@@ -2,6 +2,7 @@
 
 [简体中文](README.md) · **English**
 
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/aumbachandersjesus-prog/BianZhi-AI-Test?style=flat&label=Stars)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/stargazers)
 [![Windows EXE downloads](https://img.shields.io/github/downloads/aumbachandersjesus-prog/BianZhi-AI-Test/Bianzhi.exe?label=EXE%20downloads)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases)
 [![GitHub release](https://img.shields.io/github/v/release/aumbachandersjesus-prog/BianZhi-AI-Test)](https://github.com/aumbachandersjesus-prog/BianZhi-AI-Test/releases/latest)
@@ -44,4 +45,8 @@ For local stdio clients including Codex, Claude Desktop, Claude Code, Gemini CLI
 
 Manual scoring works offline. API calls send prompts and credentials to the configured endpoint. Local reports may contain raw replies. Keep `Bianzhi.data` when upgrading and exclude it from files you share. Only distribute the executable. Visit the project on GitHub to leave a Star if it helps you.
 
-For the local web app, install Node.js 24, run `npm ci --ignore-scripts` and `npm run open`. Run `npm test` with Edge on Windows or install Chromium with `npx playwright install chromium` on other platforms. Build the desktop version with PowerShell 7 on Windows x64 using `./desktop/build.ps1`. See [third-party notices](docs/credits.md).
+For the local web app, install Node.js 24, run `npm ci --ignore-scripts` and `npm run open`. Run `npm test` with Edge on Windows or install Chromium with `npx playwright install chromium` on other platforms. Build the desktop version with PowerShell 7 on Windows x64 using `./desktop/build.ps1`.
+
+## License
+
+BianZhi’s original code is available under the [MIT License](LICENSE). You may use, modify, distribute and sell it. Include the copyright and permission notices in all copies or substantial portions of the software. [Third-party components](docs/credits.md) retain their own licenses.

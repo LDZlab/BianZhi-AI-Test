@@ -12,7 +12,7 @@ if((Get-FileHash dist/webview.zip).Hash -ne 'D035807B2AABA871E8C014759626F566E96
 if(!(Test-Path dist/wv)){Expand-Archive dist/webview.zip dist/wv}
 $lib='dist\wv\lib\net462'
 Copy-Item "$lib/Microsoft.Web.WebView2.Core.dll","$lib/Microsoft.Web.WebView2.WinForms.dll",dist/wv/build/native/x64/WebView2Loader.dll,dist/wv/LICENSE.txt,dist/wv/NOTICE.txt $stage
-Copy-Item desktop/host.js,web,vendor,package.json,catalog.js,bank-store.js,engine.js,questions.js,server.js -Destination $stage -Recurse
+Copy-Item desktop/host.js,web,vendor,LICENSE,package.json,catalog.js,bank-store.js,engine.js,questions.js,server.js -Destination $stage -Recurse
 Copy-Item node_modules/lucide/dist/umd/lucide.min.js "$stage/node_modules/lucide/dist/umd"
 Copy-Item (Get-Command node.exe).Source "$stage/runtime"
 $nv=node -v
